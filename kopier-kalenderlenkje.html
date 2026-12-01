@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="nn">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kopier kalenderlenkja</title>
+<style>
+body { margin: 6px; font: 16px/1.4 system-ui, sans-serif; }
+button { background: #07534b; color: white; padding: 10px 18px; border: 0; border-radius: 6px; font: inherit; font-weight: 600; cursor: pointer; }
+p { margin: 5px 0; }
+input { width: 96%; font: inherit; }
+</style>
+<button type="button">Kopier lenkja til julekalenderen</button>
+<p role="status"></p>
+<input hidden readonly aria-label="Lenkja til julekalenderen">
+<script>
+const address = 'https://sysikt.sharepoint.com/sites/SYSIKT_IT/SitePages/𝑺𝒚𝑺𝑰𝑲𝑻---𝑱𝒖𝒍𝒆𝒌𝒂𝒍𝒆𝒏𝒅𝒆𝒓-𝟐𝟎𝟐𝟔.aspx';
+const field = document.querySelector('input');
+const statusText = document.querySelector('[role="status"]');
+document.querySelector('button').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(address);
+    field.hidden = true;
+    statusText.textContent = 'Lenkja er kopiert!';
+  } catch {
+    field.value = address;
+    field.hidden = false;
+    field.focus();
+    field.select();
+    statusText.textContent = 'Kopier den merkte lenkja manuelt.';
+  }
+});
+</script>
+</html>
